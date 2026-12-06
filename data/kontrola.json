@@ -5,18 +5,13 @@
   "boskovice": 35,
   "hodonin": 6,
   "sumperk": 9,
-  "sus": "chyba: TypeError: fetch failed",
+  "sus": "ok",
   "usti": "ok"
  },
- "datum": "2026-12-05",
- "zjisteno": "2026-12-05T12:41:20.579Z",
- "ok": false,
- "problemy": [
-  {
-   "t": "Zarybnění – zdroj „sus“ selhal",
-   "x": "chyba: TypeError: fetch failed"
-  }
- ],
+ "datum": "2026-12-06",
+ "zjisteno": "2026-12-06T12:41:41.500Z",
+ "ok": true,
+ "problemy": [],
  "info": [
   {
    "t": "Lov ryb dnes zakázán bez upřesnění a popis to výslovně nepotvrzuje (4) – ověřit u svazu, zda jde o celý revír",
@@ -151,8 +146,9 @@
    ]
   },
   {
-   "t": "Zarybnění: zpráva svazu jmenuje vodu, ale aplikace ji nepřiřadila k revíru (2) – je jen dole ve „Zprávách svazů“",
+   "t": "Zarybnění: zpráva svazu jmenuje vodu, ale aplikace ji nepřiřadila k revíru (3) – je jen dole ve „Zprávách svazů“",
    "x": [
+    "2026-12-06 Středočeský: Dnešní vysazení duháků do Božkova | Božkova → možná BOŽKOV (P), BOŽKOV (M); Božkov → možná BOŽKOV (P), BOŽKOV (M)",
     "2026-12-01 Středočeský: Vysazení duháků a sivenů do Světlé | Světlé → možná Světlá nad Sázavou (M); Světlá → možná Světlá nad Sázavou (M)",
     "2026-10-31 Středočeský: Do Světlé vysazeni duháci a siveni | Světlá → možná Světlá nad Sázavou (M)"
    ]

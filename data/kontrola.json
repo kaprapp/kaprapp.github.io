@@ -8,8 +8,8 @@
   "sus": "ok",
   "usti": "ok"
  },
- "datum": "2026-12-07",
- "zjisteno": "2026-12-07T14:18:18.925Z",
+ "datum": "2026-12-08",
+ "zjisteno": "2026-12-08T14:57:32.200Z",
  "ok": true,
  "problemy": [],
  "info": [
@@ -164,8 +164,9 @@
    ]
   },
   {
-   "t": "Aktuality: 11 zpráv z RIS se do aplikace nedostalo (žádný štítek) – zkontrolovat, jestli nebylo něco důležitého",
+   "t": "Aktuality: 12 zpráv z RIS se do aplikace nedostalo (žádný štítek) – zkontrolovat, jestli nebylo něco důležitého",
    "x": [
+    "2026-12-08 Jak si koupit e-povolenku v portálu RIS",
     "2026-11-27 Zasedal sportovní odbor lovu ryb udicí - plavaná",
     "2026-11-26 Olovo v rybářském náčiní: EU zavádí postupná omezení. Co to znamená pro rybáře?",
     "2026-11-16 Zástupci ČRS se zúčastnili XV. sněmu Slovenského rybárskeho zväzu",

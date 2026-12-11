@@ -5,18 +5,13 @@
   "boskovice": 35,
   "hodonin": 6,
   "sumperk": 9,
-  "sus": "chyba: TypeError: fetch failed",
+  "sus": "ok",
   "usti": "ok"
  },
- "datum": "2026-12-10",
- "zjisteno": "2026-12-10T18:59:48.152Z",
- "ok": false,
- "problemy": [
-  {
-   "t": "Zarybnění – zdroj „sus“ selhal",
-   "x": "chyba: TypeError: fetch failed"
-  }
- ],
+ "datum": "2026-12-11",
+ "zjisteno": "2026-12-11T20:10:10.207Z",
+ "ok": true,
+ "problemy": [],
  "info": [
   {
    "t": "Lov ryb dnes zakázán bez upřesnění a popis to výslovně nepotvrzuje (4) – ověřit u svazu, zda jde o celý revír",
@@ -151,8 +146,9 @@
    ]
   },
   {
-   "t": "Zarybnění: zpráva svazu jmenuje vodu, ale aplikace ji nepřiřadila k revíru (3) – je jen dole ve „Zprávách svazů“",
+   "t": "Zarybnění: zpráva svazu jmenuje vodu, ale aplikace ji nepřiřadila k revíru (4) – je jen dole ve „Zprávách svazů“",
    "x": [
+    "2026-12-11 Středočeský: Do Světlé a Božkova byli vysazeni duháci a siveni | Světlá → možná Světlá nad Sázavou (M); Božkova → možná BOŽKOV (M), BOŽKOV (P)",
     "2026-12-06 Středočeský: Dnešní vysazení duháků do Božkova | Božkova → možná BOŽKOV (M), BOŽKOV (P); Božkov → možná BOŽKOV (M), BOŽKOV (P)",
     "2026-12-01 Středočeský: Vysazení duháků a sivenů do Světlé | Světlé → možná Světlá nad Sázavou (M); Světlá → možná Světlá nad Sázavou (M)",
     "2026-10-31 Středočeský: Do Světlé vysazeni duháci a siveni | Světlá → možná Světlá nad Sázavou (M)"
@@ -171,6 +167,7 @@
   {
    "t": "Aktuality: 12 zpráv z RIS se do aplikace nedostalo (žádný štítek) – zkontrolovat, jestli nebylo něco důležitého",
    "x": [
+    "2026-12-11 Prosincové vydání časopisu Rybářství",
     "2026-12-08 Jak si koupit e-povolenku v portálu RIS",
     "2026-11-27 Zasedal sportovní odbor lovu ryb udicí - plavaná",
     "2026-11-26 Olovo v rybářském náčiní: EU zavádí postupná omezení. Co to znamená pro rybáře?",
@@ -181,8 +178,7 @@
     "2026-10-25 Hodnocení migrační průchodnosti Rolavy a odhad dopadů její obnovy na rybí společenstva",
     "2026-10-24 Karel Mach zvolen předsedou Českého rybářského svazu",
     "2026-10-19 Dvojnásobný medailový úspěch na mistrovství světa v přívlači z lodí",
-    "2026-10-16 Ze zasedání Západočeského územního svazu (říjen 2026)",
-    "2026-10-15 Zástupci ČRS jednali s ministrem životního prostředí o malých vodních elektrárnách"
+    "2026-10-16 Ze zasedání Západočeského územního svazu (říjen 2026)"
    ]
   },
   {

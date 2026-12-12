@@ -1,6 +1,6 @@
 {
  "zarybKroky": {
-  "praha": 480,
+  "praha": "chyba: TypeError: fetch failed",
   "jihocesky": 1585,
   "boskovice": 35,
   "hodonin": 6,
@@ -8,10 +8,15 @@
   "sus": "ok",
   "usti": "ok"
  },
- "datum": "2026-12-11",
- "zjisteno": "2026-12-11T20:10:10.207Z",
- "ok": true,
- "problemy": [],
+ "datum": "2026-12-12",
+ "zjisteno": "2026-12-12T19:00:20.387Z",
+ "ok": false,
+ "problemy": [
+  {
+   "t": "Zarybnění – zdroj „praha“ selhal",
+   "x": "chyba: TypeError: fetch failed"
+  }
+ ],
  "info": [
   {
    "t": "Lov ryb dnes zakázán bez upřesnění a popis to výslovně nepotvrzuje (4) – ověřit u svazu, zda jde o celý revír",

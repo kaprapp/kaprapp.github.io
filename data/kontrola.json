@@ -8,8 +8,8 @@
   "sus": "ok",
   "usti": "ok"
  },
- "datum": "2026-12-13",
- "zjisteno": "2026-12-13T18:32:05.022Z",
+ "datum": "2026-12-14",
+ "zjisteno": "2026-12-14T20:05:47.990Z",
  "ok": true,
  "problemy": [],
  "info": [
@@ -164,10 +164,12 @@
    ]
   },
   {
-   "t": "Aktuality: 12 zpráv z RIS se do aplikace nedostalo (žádný štítek) – zkontrolovat, jestli nebylo něco důležitého",
+   "t": "Aktuality: 13 zpráv z RIS se do aplikace nedostalo (žádný štítek) – zkontrolovat, jestli nebylo něco důležitého",
    "x": [
+    "2026-12-14 Návod: Jak zapisovat docházku a úlovky při využívání e-povolenky v aplikaci ČRS-RIS",
+    "2026-12-14 Připomínáme: Rybářský řád nemusíte mít v papírové podobě",
+    "2026-12-11 Jak si koupit e-povolenku v portálu RIS",
     "2026-12-11 Prosincové vydání časopisu Rybářství",
-    "2026-12-08 Jak si koupit e-povolenku v portálu RIS",
     "2026-11-27 Zasedal sportovní odbor lovu ryb udicí - plavaná",
     "2026-11-26 Olovo v rybářském náčiní: EU zavádí postupná omezení. Co to znamená pro rybáře?",
     "2026-11-16 Zástupci ČRS se zúčastnili XV. sněmu Slovenského rybárskeho zväzu",
@@ -176,8 +178,7 @@
     "2026-11-01 Bushman pro ČRS: celý listopad 40 % sleva pro všechny naše rybáře",
     "2026-10-25 Hodnocení migrační průchodnosti Rolavy a odhad dopadů její obnovy na rybí společenstva",
     "2026-10-24 Karel Mach zvolen předsedou Českého rybářského svazu",
-    "2026-10-19 Dvojnásobný medailový úspěch na mistrovství světa v přívlači z lodí",
-    "2026-10-16 Ze zasedání Západočeského územního svazu (říjen 2026)"
+    "2026-10-19 Dvojnásobný medailový úspěch na mistrovství světa v přívlači z lodí"
    ]
   },
   {

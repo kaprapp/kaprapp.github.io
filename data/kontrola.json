@@ -8,8 +8,8 @@
   "sus": "ok",
   "usti": "ok"
  },
- "datum": "2026-12-14",
- "zjisteno": "2026-12-14T20:05:47.990Z",
+ "datum": "2026-12-16",
+ "zjisteno": "2026-12-15T23:53:34.417Z",
  "ok": true,
  "problemy": [],
  "info": [
@@ -148,8 +148,8 @@
   {
    "t": "Zarybnění: zpráva svazu jmenuje vodu, ale aplikace ji nepřiřadila k revíru (3) – je jen dole ve „Zprávách svazů“",
    "x": [
-    "2026-12-11 Středočeský: Do Světlé a Božkova byli vysazeni duháci a siveni | Světlá → možná Světlá nad Sázavou (M); Božkova → možná BOŽKOV (M), BOŽKOV (P)",
-    "2026-12-06 Středočeský: Dnešní vysazení duháků do Božkova | Božkova → možná BOŽKOV (M), BOŽKOV (P); Božkov → možná BOŽKOV (M), BOŽKOV (P)",
+    "2026-12-11 Středočeský: Do Světlé a Božkova byli vysazeni duháci a siveni | Světlá → možná Světlá nad Sázavou (M); Božkova → možná BOŽKOV (P), BOŽKOV (M)",
+    "2026-12-06 Středočeský: Dnešní vysazení duháků do Božkova | Božkova → možná BOŽKOV (P), BOŽKOV (M); Božkov → možná BOŽKOV (P), BOŽKOV (M)",
     "2026-12-01 Středočeský: Vysazení duháků a sivenů do Světlé | Světlé → možná Světlá nad Sázavou (M); Světlá → možná Světlá nad Sázavou (M)"
    ]
   },

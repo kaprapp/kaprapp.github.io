@@ -5,13 +5,18 @@
   "boskovice": 35,
   "hodonin": 6,
   "sumperk": 9,
-  "sus": "ok",
+  "sus": "chyba: TypeError: fetch failed",
   "usti": "ok"
  },
  "datum": "2026-12-16",
- "zjisteno": "2026-12-15T23:53:34.417Z",
- "ok": true,
- "problemy": [],
+ "zjisteno": "2026-12-16T14:55:20.166Z",
+ "ok": false,
+ "problemy": [
+  {
+   "t": "Zarybnění – zdroj „sus“ selhal",
+   "x": "chyba: TypeError: fetch failed"
+  }
+ ],
  "info": [
   {
    "t": "Lov ryb dnes zakázán bez upřesnění a popis to výslovně nepotvrzuje (4) – ověřit u svazu, zda jde o celý revír",
@@ -166,6 +171,7 @@
   {
    "t": "Aktuality: 13 zpráv z RIS se do aplikace nedostalo (žádný štítek) – zkontrolovat, jestli nebylo něco důležitého",
    "x": [
+    "2026-12-16 Připomínáme: Povolenku k lovu ryb je nutné odevzdat do 15 dnů po skončení platnosti",
     "2026-12-14 Návod: Jak zapisovat docházku a úlovky při využívání e-povolenky v aplikaci ČRS-RIS",
     "2026-12-14 Připomínáme: Rybářský řád nemusíte mít v papírové podobě",
     "2026-12-11 Jak si koupit e-povolenku v portálu RIS",
@@ -177,8 +183,7 @@
     "2026-11-05 Podvodní svět přiblížil školákům ichtyolog ČRS Pavel Vrána",
     "2026-11-01 Bushman pro ČRS: celý listopad 40 % sleva pro všechny naše rybáře",
     "2026-10-25 Hodnocení migrační průchodnosti Rolavy a odhad dopadů její obnovy na rybí společenstva",
-    "2026-10-24 Karel Mach zvolen předsedou Českého rybářského svazu",
-    "2026-10-19 Dvojnásobný medailový úspěch na mistrovství světa v přívlači z lodí"
+    "2026-10-24 Karel Mach zvolen předsedou Českého rybářského svazu"
    ]
   },
   {

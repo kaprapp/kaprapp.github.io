@@ -2037,7 +2037,7 @@ $("smSend").onclick=async()=>{ const out=$("smOut"); const code=$("smRev").value
   L1.push("",`Odesláno z aplikace ${document.title} – ${location.origin}${location.pathname}`);
   const body=L1.join("\n"), mail=$("smMail").value.trim();
   const rokMsg=rokOk?`<p class="hint">✓ Uloženo do <b>Mého rybářského roku</b>. Otevře se e-mail se zálohou – stačí ho odeslat.</p>`:`<p class="hint">Do Mého rybářského roku se uložit nepodařilo (soukromé okno?). E-mail se přesto otevře.</p>`;
-  if(rokOk){ rokTileUp(); ROK.toast="✓ Uloženo. Otevřel se e-mail se zálohou – klepni na Odeslat."; setTimeout(()=>{ rokOpen(); smReset(); },600); }
+  if(rokOk){ rokGc(rokLoad().z.length===1?"rok-prvni-zapis":"rok-zapis",rokLoad().z.length===1?"Můj rybářský rok – první zápis na zařízení":"Můj rybářský rok – zápis"); rokTileUp(); ROK.toast="✓ Uloženo. Otevřel se e-mail se zálohou – klepni na Odeslat."; setTimeout(()=>{ rokOpen(); smReset(); },600); }
   const mailto=`mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
   if(files.length&&navigator.canShare&&navigator.canShare({files})){
     out.innerHTML=rokMsg+`<p class="hint">Otevře se nabídka sdílení – vyber <b>Mail</b> (nebo Gmail). Předmět: <b>${esc(subj)}</b>.</p>`;
@@ -2095,6 +2095,7 @@ async function rokUloz(rec,catches){ const d=rokLoad(); d.z=d.z.filter(x=>x.id!=
   SM.savedId=rec.id; return ok?d:null; }
 /* přehled roku */
 function rokTop(arr){ const m={}; arr.filter(Boolean).forEach(v=>m[v]=(m[v]||0)+1); const e=Object.entries(m).sort((a,b)=>b[1]-a[1]); return e[0]||null; }
+function rokGc(p,t,n){ n=n||0; try{ const g=window.goatcounter; if(g&&g.count) g.count({path:p,title:t,event:true}); else if(n<20) setTimeout(()=>rokGc(p,t,n+1),1000); }catch(e){} }
 function rokReg(){ return lsGet("rokReg")==="1"||!!lsGet("smMail"); }
 const MAILRE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function rokQ(k,o){ try{ const a=JSON.parse(localStorage.getItem(k)||"[]"); if(o){ a.push(o); localStorage.setItem(k,JSON.stringify(a.slice(-300))); } return a; }catch(e){ return []; } }
@@ -2104,7 +2105,7 @@ async function rokFlush(){ if(!navigator.onLine) return;
     try{ localStorage.setItem(k,JSON.stringify(zb)); }catch(e){} } }
 function rokRegistruj(m,news){ lsSet("smMail",m); lsSet("rokReg","1"); $("smMail").value=m; $("rkMail").value=m;
   rokQ("rokRegQ",{email:m,_replyto:m,_subject:`${document.title} – nová registrace (Můj rybářský rok)`,aplikace:document.title,novinky:news?"ano":"ne",datum:new Date().toLocaleString("cs-CZ"),zprava:`Rybář si odemkl Můj rybářský rok.${news?" Souhlasí s občasnými novinkami.":" Novinky nechce."}`,_template:"table",_captcha:"false"});
-  try{ gc&&gc("/rok-registrace","Můj rybářský rok – registrace"); }catch(e){}
+  rokGc("rok-registrace","Můj rybářský rok – registrace");
   rokFlush(); }
 /* anonymní archiv úlovků – bez e-mailu, jména, parťáka, poznámky a fotek */
 function rokArch(rec,pt){ const m=rec.m||(pt&&isFinite(pt.lat)?[+pt.lat.toFixed(5),+pt.lon.toFixed(5)]:null);
@@ -2177,7 +2178,7 @@ async function rokNabidni(s){ const el=$("rokObn"); if(!el) return; let d;
   $("rkAno").onclick=()=>{ const cur=rokLoad(), ids=new Set(cur.z.map(x=>x.id)); let n=0; d.z.forEach(x=>{ if(x&&x.id&&!ids.has(x.id)){ cur.z.push(x); n++; } });
     if(!rokSave(cur)){ el.innerHTML=`<b>Uložit se nepodařilo.</b> Telefon nedovolil zápis – zkontroluj, že nemáš soukromé (anonymní) okno.`; return; }
     try{ navigator.storage?.persist?.(); }catch(e){}
-    lsSet("rokReg","1"); rokTileUp();
+    lsSet("rokReg","1"); rokTileUp(); rokGc("rok-obnova","Můj rybářský rok – obnova ze zálohy");
     el.innerHTML=`<b>✓ Hotovo.</b> Obnoveno ${n} ${n===1?"zápis":n>=2&&n<=4?"zápisy":"zápisů"}. Najdeš je pod dlaždicí <b>📅 Můj rybářský rok</b>.<div class="rkbtns"><button class="btn primary" type="button" id="rkUk">Ukázat můj rok</button></div>`;
     $("rkUk").onclick=()=>{ el.hidden=true; rokOpen(); };
     if(!$("rokWrap").hidden) rokRender(); };
@@ -2201,7 +2202,7 @@ try{ rokHash(); }catch(e){} try{ rokTileUp(); rokFlush(); }catch(e){}
 if(!readHashLoc() && S.mode==="gps" && navigator.permissions?.query){
   navigator.permissions.query({name:"geolocation"}).then(st=>{ if(st.state==="granted") locate(true); }).catch(()=>{}); }
 /* verze aplikace – zvyšuj spolu s CACHE v sw.js */
-const APP_VER="2026-11-17 13:44";
+const APP_VER="2026-12-18 16:45";
 try{ const ft=document.getElementById("foot"); if(ft) ft.insertAdjacentHTML("beforeend",`<br><span style="font-size:11px;opacity:.7">Verze ${APP_VER}</span>`); }catch(e){}
 /* aktualizace: při návratu do aplikace zkontroluj novou verzi a po jejím převzetí stránku jednou obnov */
 if("serviceWorker" in navigator){

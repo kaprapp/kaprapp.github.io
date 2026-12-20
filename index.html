@@ -236,7 +236,8 @@ ul.plain li{margin:3px 0}
 .rkhero{text-align:center;display:grid;gap:2px}.rkhero b{font-family:var(--f-display);font-size:30px;color:var(--accent)}.rkhero span{font-size:14px;color:var(--muted)}.rkhero span b{font:inherit;font-weight:700;color:var(--ink)}
 .rklist{display:grid}.rkz{border-bottom:1px solid var(--line);padding:2px 0}.rkz summary{display:flex;justify-content:space-between;gap:8px;padding:10px 2px;cursor:pointer;list-style:none;font-size:15px}.rkz summary::-webkit-details-marker{display:none}.rkz summary i{font-style:normal;color:var(--muted);font-size:13px;text-align:right}.rkz[open]{background:var(--sunk);border-radius:10px;padding:2px 8px 8px}
 .rkvic summary{color:var(--accent);font-weight:700;cursor:pointer;list-style:none;padding:6px 0}.rkvic summary::-webkit-details-marker{display:none}.rkvic{display:grid;gap:8px}
-.rklock{font-size:13px;color:var(--muted);text-align:center;margin:0}.rktoast{background:var(--ink);color:var(--bg,#fff);border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px}
+.rklock{font-size:13px;color:var(--muted);text-align:center;margin:0}.rkdarek{position:relative;display:grid;gap:10px;border-radius:16px;padding:16px 14px 14px;background:linear-gradient(160deg,#1e6b5c,#14493f);color:#fff;text-align:left;box-shadow:0 6px 18px rgba(20,73,63,.25)}.rkdarek h3{margin:0;font-size:20px;line-height:1.25;color:#fff}#rokDarek p{margin:0;font-size:14px;color:#e6f2ee!important}#rokDarek p b,#rokDarek h3{color:#fff!important}.rkdarek .dzd{display:inline-block;background:#ffd45c;color:#4a3500;font-weight:800;font-size:12px;border-radius:6px;padding:2px 7px;letter-spacing:.3px;vertical-align:middle}.rkdarek ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}.rkdarek li{display:flex;gap:10px;align-items:center;color:#fff;background:rgba(255,255,255,.1);border-radius:10px;padding:8px 10px;font-size:14px}.rkdarek li b.n{flex:none;width:24px;height:24px;border-radius:50%;background:#fff;color:#1e6b5c;display:grid;place-items:center;font-size:13px}.rkdarek li.ok b.n{background:#ffd45c;color:#4a3500}.rkdarek li.now{outline:2px solid #ffd45c}.rkdarek .btn{width:100%}.rkdarek .dkam{background:#fff7e6;color:#8a5a00;border:0;font-weight:700}.rkdarek .dx{position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;font-size:22px;line-height:1;opacity:.8;padding:4px}
+.rktoast{background:var(--ink);color:var(--bg,#fff);border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px}
 .sharebar #shareBtn{font-size:14px}.rkroky{display:flex;gap:6px;justify-content:center}.chipb{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:5px 12px;font:inherit;font-size:14px}.chipb[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
 .rkstat{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rkstat div{background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center}.rkstat b{display:block;font-size:20px;line-height:1.2}.rkstat span{font-size:12px;color:var(--muted)}
 .rkpod,.rkdnes{margin:0;font-size:14px;text-align:left}.rkdnes{text-align:center;font-size:15px}
@@ -578,6 +579,7 @@ ul.plain li{margin:3px 0}
     </div>
   </div>
   <div class="panel ulovek" id="rokWrap" hidden>
+    <div class="rkdarek" id="rokDarek" hidden></div>
     <div class="rkreg rkunlock" id="rokReg" hidden>
       <h3>📅 Můj rybářský rok <span class="rkzd">ZDARMA</span></h3>
       <p>Deník všech tvých výprav a úlovků. Zapíšeš rybu, délku a fotku, počasí a průtok se doplní samy. Na konci roku víš, co ti bralo.</p>
@@ -2118,7 +2120,7 @@ function ryb(n){ return n===1?"ryba":n>=2&&n<=4?"ryby":"ryb"; }
 function vyp(n){ return n===1?"výprava":n>=2&&n<=4?"výpravy":"výprav"; }
 function rokTileUp(){ const el=$("rokTileN"); if(!el) return; const {z,ryb:n}=rokRok(); el.textContent=rokReg()&&z.length?`${z.length} ${vyp(z.length)} · ${n} ${ryb(n)}`:""; }
 function smReset(){ $("smRows").innerHTML=""; smAddRow(); ["rkNa","rkPa","smNote"].forEach(id=>$(id).value=""); $("smOut").innerHTML=""; $("smReg").hidden=rokReg(); SM.savedId=null; }
-async function rokRender(){ const box=$("rokPanel"); if(!box) return; const d=rokLoad();
+async function rokRender(){ const box=$("rokPanel"); if(!box) return; const d=rokLoad(); try{ rokDarekUp(); }catch(e){}
   const reg=rokReg(); $("rokReg").hidden=reg; if(!reg){ box.innerHTML=""; $("rkMail").value=""; return; }
   const roky=[...new Set(d.z.map(x=>String(x.t).slice(0,4)))].sort().reverse(); if(!roky.includes(todayISO.slice(0,4))) roky.unshift(todayISO.slice(0,4));
   const y=ROK.y&&roky.includes(ROK.y)?ROK.y:roky[0]; ROK.y=y;
@@ -2166,7 +2168,7 @@ async function rokRender(){ const box=$("rokPanel"); if(!box) return; const d=ro
   box.querySelectorAll(".rkth").forEach(async sp=>{ for(let j=0;j<3;j++){ const b=await rokFotoGet(sp.dataset.k+"-"+j); if(b){ const im=document.createElement("img"); im.src=URL.createObjectURL(b); im.alt=""; sp.appendChild(im); } } });
 }
 $("rkOdem").onclick=()=>{ const m=$("rkMail").value.trim(), e=$("rkRegErr"); if(!MAILRE.test(m)){ e.hidden=false; e.textContent="Zkontroluj prosím e-mail."; $("rkMail").focus(); return; } e.hidden=true;
-  rokRegistruj(m,$("rkNews").checked); rokRender(); rokTileUp(); };
+  rokRegistruj(m,$("rkNews").checked); if(lsGet("rokDarek")==="1") rokGc("darek-registrace","Dárek – registrace"); rokRender(); rokTileUp(); };
 /* obnova z odkazu */
 async function rokNabidni(s){ const el=$("rokObn"); if(!el) return; let d;
   try{ d=await rokUnpack(s); }catch(e){ el.hidden=false; el.innerHTML=`<b>Zálohu se nepodařilo přečíst.</b> Odkaz je asi neúplný – zkus ho otevřít znovu z nejnovějšího e-mailu.<div class="rkbtns"><button class="btn" type="button" id="rkNe">Zavřít</button></div>`; $("rkNe").onclick=()=>{ el.hidden=true; }; return; }
@@ -2185,6 +2187,22 @@ async function rokNabidni(s){ const el=$("rokObn"); if(!el) return; let d;
 }
 function rokHash(){ const m=(location.hash||"").match(/^#rok=([A-Za-z0-9_-]+)$/); if(!m) return false; history.replaceState(null,"",location.pathname); rokNabidni(m[1]); return true; }
 window.addEventListener("hashchange",rokHash);
+/* ---------- Vánoční dárek: odkaz #darek z e-mailu → registrace a hned odemčený Můj rybářský rok ---------- */
+function rokDarekUp(){ const el=$("rokDarek"); if(!el) return; if(lsGet("rokDarek")!=="1"){ el.hidden=true; return; } el.hidden=false;
+  const reg=rokReg(), url=`${location.origin}${location.pathname}#darek`;
+  el.innerHTML=`<button class="dx" type="button" aria-label="Zavřít">×</button>`+(reg
+    ?`<h3>🎉 Dárek je tvůj!</h3><p><b>Můj rybářský rok</b> máš odemčený <span class="dzd">ZDARMA</span></p><button class="btn primary" id="dkZap" type="button">✍️ Zapsat první úlovek</button><button class="btn dkam" id="dkKam" type="button">🎁 Poslat dárek kamarádovi</button>`
+    :`<h3>🎄 Tvůj dárek: Můj rybářský rok</h3><p><span class="dzd">ZDARMA</span> Napiš svůj e-mail tady pod tím ⬇️ a klepni na <b>Odemknout</b>. Hotovo.</p>`);
+  el.querySelector(".dx").onclick=()=>{ lsSet("rokDarek","0"); el.hidden=true; };
+  const z=$("dkZap"); if(z) z.onclick=()=>{ const b=$("rkNovy")||$("catchBtn"); if(b) b.click(); };
+  const k=$("dkKam"); if(k) k.onclick=async()=>{ const txt=`🎁 Mám pro tebe dárek: Můj rybářský rok v aplikaci ${document.title} – úplně zdarma. Otevři odkaz a zadej e-mail. Hotovo! 🎣`; rokGc("darek-kamarad","Dárek – poslat kamarádovi");
+    if(navigator.share){ try{ await navigator.share({title:"Dárek: Můj rybářský rok zdarma",text:txt,url}); return; }catch(e){ if(e.name==="AbortError") return; } }
+    location.href=`https://wa.me/?text=${encodeURIComponent(txt+" "+url)}`; };
+  if(!reg) setTimeout(()=>{ const m=$("rkMail"); if(m&&!m.value) m.placeholder="tvůj@email.cz – sem napiš e-mail"; },0);
+}
+function darekHash(){ if(!/^#darek$/i.test(location.hash||"")) return false; history.replaceState(null,"",location.pathname); lsSet("rokDarek","1"); rokGc("darek-odkaz","Dárek – otevřen odkaz z e-mailu"); rokOpen(); return true; }
+window.addEventListener("hashchange",darekHash);
+
 
 /* ---------- tlačítka: druhé kliknutí obsah skryje ---------- */
 var ACTIVE=null, ACTIVE_LOC="";
@@ -2198,11 +2216,11 @@ function markActive(){ ["findBtn","stockBtn","flowBtn","newsBtn","fishBtn"].forE
 renderToggles(); renderLoc(); drawLoc();
 if(S.loc) map.setView([S.loc.lat,S.loc.lon],10);
 loadRis().then(()=>drawRevs());
-try{ rokHash(); }catch(e){} try{ rokTileUp(); rokFlush(); }catch(e){}
+try{ rokHash(); }catch(e){} try{ darekHash(); }catch(e){} try{ rokTileUp(); rokFlush(); }catch(e){}
 if(!readHashLoc() && S.mode==="gps" && navigator.permissions?.query){
   navigator.permissions.query({name:"geolocation"}).then(st=>{ if(st.state==="granted") locate(true); }).catch(()=>{}); }
 /* verze aplikace – zvyšuj spolu s CACHE v sw.js */
-const APP_VER="2026-12-18 16:45";
+const APP_VER="2026-12-20 20:32";
 try{ const ft=document.getElementById("foot"); if(ft) ft.insertAdjacentHTML("beforeend",`<br><span style="font-size:11px;opacity:.7">Verze ${APP_VER}</span>`); }catch(e){}
 /* aktualizace: při návratu do aplikace zkontroluj novou verzi a po jejím převzetí stránku jednou obnov */
 if("serviceWorker" in navigator){

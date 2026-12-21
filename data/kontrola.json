@@ -5,20 +5,13 @@
   "boskovice": 35,
   "hodonin": 6,
   "sumperk": 9,
-  "sus": "chyba: TypeError: fetch failed",
+  "sus": "ok",
   "usti": "ok"
  },
  "datum": "2026-12-21",
- "zjisteno": "2026-12-21T10:09:43.219Z",
- "ok": false,
- "problemy": [
-  {
-   "t": "Mimo pstruhovou sezónu: u 1 pstruhových revírů RIS nebo popis naznačuje lov i v zimě – aplikace tu hlásí „Mimo pstruhovou sezónu“, ověř a případně dopiš výjimku",
-   "x": [
-    "MORÁVKA 1 (473058): RIS lov ryb povolen 2026-01-01–2026-12-31 (Výskyt račího moru. Postupovat dle pokynů k zabránění račího moru - viz soupis r)"
-   ]
-  }
- ],
+ "zjisteno": "2026-12-21T11:16:50.998Z",
+ "ok": true,
+ "problemy": [],
  "info": [
   {
    "t": "Lov ryb dnes zakázán bez upřesnění a popis to výslovně nepotvrzuje (4) – ověřit u svazu, zda jde o celý revír",
@@ -155,8 +148,8 @@
   {
    "t": "Zarybnění: zpráva svazu jmenuje vodu, ale aplikace ji nepřiřadila k revíru (3) – je jen dole ve „Zprávách svazů“",
    "x": [
-    "2026-12-11 Středočeský: Do Světlé a Božkova byli vysazeni duháci a siveni | Světlá → možná Světlá nad Sázavou (M); Božkova → možná BOŽKOV (M), BOŽKOV (P)",
-    "2026-12-06 Středočeský: Dnešní vysazení duháků do Božkova | Božkova → možná BOŽKOV (M), BOŽKOV (P); Božkov → možná BOŽKOV (M), BOŽKOV (P)",
+    "2026-12-11 Středočeský: Do Světlé a Božkova byli vysazeni duháci a siveni | Světlá → možná Světlá nad Sázavou (M); Božkova → možná BOŽKOV (P), BOŽKOV (M)",
+    "2026-12-06 Středočeský: Dnešní vysazení duháků do Božkova | Božkova → možná BOŽKOV (P), BOŽKOV (M); Božkov → možná BOŽKOV (P), BOŽKOV (M)",
     "2026-12-01 Středočeský: Vysazení duháků a sivenů do Světlé | Světlé → možná Světlá nad Sázavou (M); Světlá → možná Světlá nad Sázavou (M)"
    ]
   },
@@ -173,9 +166,9 @@
   {
    "t": "Kombinovaný režim podle popisu (6 revírů)",
    "x": [
-    "BOŽKOV (411998, M): Mimopstruhový režim od 1. 4. do 15. 10.",
     "BOŽKOV (413998, P): Pstruhový režim od 1. 11. do 31. 3.",
     "BOŽKOV (413998, P): Pstruhový režim od 1. 11. do 31. 3. × RIS zákaz lov ryb 2026-12-01–2026-12-31 – platí dnes, aplikace ho nepoužije a hlásí lov povolen podle popisu",
+    "BOŽKOV (411998, M): Mimopstruhový režim od 1. 4. do 15. 10.",
     "MLYNAŘICE 3 - DVORCE (413995, P): Pstruhový režim od 1. 11. do 31. 3.",
     "MLYNAŘICE 3 - DVORCE (413995, P): Pstruhový režim od 1. 11. do 31. 3. × RIS zákaz lov ryb 2026-12-01–2026-12-31 – platí dnes, aplikace ho nepoužije a hlásí lov povolen podle popisu",
     "MLYNAŘICE 3 - DVORCE (411989, M): Mimopstruhový režim od 16. 4. do 15. 10."

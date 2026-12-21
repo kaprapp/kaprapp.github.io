@@ -136,6 +136,30 @@ try {
     if (v.size) { const dnes = sezPopis({ c, n, t }, p, today); sezL.push(`${n}${dnes ? " (DNES zavřeno)" : ""}: ${[...v].join(" | ").slice(0, 160)}`); } }
   if (sezL.length) info(`Doba lovu podle popisu revíru – aplikace podle ní hlásí, kdy se na celém revíru nesmí lovit (${sezL.length}) – občas ověřit`, sezL.slice(0, 40));
 } catch (e) { info("Doba lovu z popisu: kontrola selhala – " + e.message); }
+// 3c) kombinovaný režim (popis „Pstruhový/Mimopstruhový režim od … do …“) proti zákazu „lov ryb“ z RIS – RIS u takových vod uvádí obecný zákaz mimo sezónu, který by aplikace jinak hlásila jako „Lov ryb dnes není povolen“ (případ Mlynařice 3 – Dvorce, 12/2026)
+try {
+  const pad = (x) => String(+x).padStart(2, "0");
+  const inP = (od, dO, md) => od <= dO ? (md >= od && md <= dO) : (md >= od || md <= dO);
+  const komb = [], kombDnes = [];
+  for (const r of rv) {
+    const c = r[0]; let p; try { p = JSON.parse(await fs.readFile(new URL("podminky/" + c + ".json", D), "utf8")); } catch { continue; }
+    const m = String(p.popis || "").match(/(?:^|[\s(.,;:])(mimo)?pstruhov\S*\s+režim\S*\s+od\s+(\d{1,2})\.\s*(\d{1,2})\.\s*do\s+(\d{1,2})\.\s*(\d{1,2})\./i);
+    if (!m) continue;
+    const od = pad(m[3]) + "-" + pad(m[2]), dO = pad(m[5]) + "-" + pad(m[4]);
+    const zak = (p.lov || []).filter((l) => /^lov ryb/i.test(l.co) && l.zakaz && (l.od || "").slice(5) && inP(od, dO, (l.od || "").slice(5)));
+    const t = `${r[1]} (${c}, ${r[2]}): ${m[0].trim()}`;
+    komb.push(t);
+    if (zak.length) {
+      const z = zak.map((l) => `RIS zákaz lov ryb ${l.od}–${l.do}${l.pozn ? " (" + l.pozn + ")" : ""}`).join("; ");
+      const dnes = zak.some((l) => (!l.od || l.od <= today) && (!l.do || l.do >= today));
+      // aplikace (kombZimaOk) sama vyřeší jen pstruhový režim v zimě se zákazem bez upřesnění; ostatní je k ověření
+      const resi = r[2] === "P" && !m[1] && zak.every((l) => !(l.pozn || "").trim());
+      (dnes && !resi ? kombDnes : komb).push(`${t} × ${z}${dnes ? (resi ? " – platí dnes, aplikace ho nepoužije a hlásí lov povolen podle popisu" : " – PLATÍ DNES, ověř") : ""}`);
+    }
+  }
+  if (kombDnes.length) prob(`Kombinovaný režim: RIS dnes hlásí zákaz lovu uvnitř období režimu podle popisu (${kombDnes.length}) – zkontroluj, co aplikace ukazuje`, kombDnes);
+  if (komb.length) info(`Kombinovaný režim podle popisu (${komb.length} revírů)`, komb.slice(0, 30));
+} catch (e) { info("Kontrola kombinovaného režimu se nepovedla", String(e).slice(0, 120)); }
 // 8) aktuality – zprávy, které robot nepustil do aplikace (nemají štítek)
 try {
   const ak = await rd("aktuality.json", {}); const vyr = ak.vyrazeno || [];

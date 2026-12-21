@@ -169,6 +169,7 @@ try {
   const risPovol = [], popisZima = [];
   for (const r of rv) {
     if (r[2] !== "P") continue;
+    if (["473058"].includes(r[0])) continue; // Morávka 1: RIS „lov ryb povolen celý rok“, majitel 21. 12. 2026 potvrdil – nechat podle Řádu (mimo sezónu nelovit)
     let p; try { p = JSON.parse(await fs.readFile(new URL("podminky/" + r[0] + ".json", D), "utf8")); } catch { continue; }
     const t = `${r[1]} (${r[0]})`;
     const komb = /pstruhov\S*\s+režim\S*\s+od\s+\d/i.test(p.popis || "");

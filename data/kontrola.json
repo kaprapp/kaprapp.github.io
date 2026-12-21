@@ -5,13 +5,18 @@
   "boskovice": 35,
   "hodonin": 6,
   "sumperk": 9,
-  "sus": "ok",
+  "sus": "chyba: TypeError: fetch failed",
   "usti": "ok"
  },
- "datum": "2026-12-20",
- "zjisteno": "2026-12-20T09:49:13.555Z",
- "ok": true,
- "problemy": [],
+ "datum": "2026-12-21",
+ "zjisteno": "2026-12-21T09:58:51.244Z",
+ "ok": false,
+ "problemy": [
+  {
+   "t": "Zarybnění – zdroj „sus“ selhal",
+   "x": "chyba: TypeError: fetch failed"
+  }
+ ],
  "info": [
   {
    "t": "Lov ryb dnes zakázán bez upřesnění a popis to výslovně nepotvrzuje (4) – ověřit u svazu, zda jde o celý revír",
@@ -148,8 +153,8 @@
   {
    "t": "Zarybnění: zpráva svazu jmenuje vodu, ale aplikace ji nepřiřadila k revíru (3) – je jen dole ve „Zprávách svazů“",
    "x": [
-    "2026-12-11 Středočeský: Do Světlé a Božkova byli vysazeni duháci a siveni | Světlá → možná Světlá nad Sázavou (M); Božkova → možná BOŽKOV (M), BOŽKOV (P)",
-    "2026-12-06 Středočeský: Dnešní vysazení duháků do Božkova | Božkova → možná BOŽKOV (M), BOŽKOV (P); Božkov → možná BOŽKOV (M), BOŽKOV (P)",
+    "2026-12-11 Středočeský: Do Světlé a Božkova byli vysazeni duháci a siveni | Světlá → možná Světlá nad Sázavou (M); Božkova → možná BOŽKOV (P), BOŽKOV (M)",
+    "2026-12-06 Středočeský: Dnešní vysazení duháků do Božkova | Božkova → možná BOŽKOV (P), BOŽKOV (M); Božkov → možná BOŽKOV (P), BOŽKOV (M)",
     "2026-12-01 Středočeský: Vysazení duháků a sivenů do Světlé | Světlé → možná Světlá nad Sázavou (M); Světlá → možná Světlá nad Sázavou (M)"
    ]
   },
@@ -164,8 +169,20 @@
    ]
   },
   {
-   "t": "Aktuality: 13 zpráv z RIS se do aplikace nedostalo (žádný štítek) – zkontrolovat, jestli nebylo něco důležitého",
+   "t": "Kombinovaný režim podle popisu (6 revírů)",
    "x": [
+    "BOŽKOV (413998, P): Pstruhový režim od 1. 11. do 31. 3.",
+    "BOŽKOV (413998, P): Pstruhový režim od 1. 11. do 31. 3. × RIS zákaz lov ryb 2026-12-01–2026-12-31 – platí dnes, aplikace ho nepoužije a hlásí lov povolen podle popisu",
+    "BOŽKOV (411998, M): Mimopstruhový režim od 1. 4. do 15. 10.",
+    "MLYNAŘICE 3 - DVORCE (413995, P): Pstruhový režim od 1. 11. do 31. 3.",
+    "MLYNAŘICE 3 - DVORCE (413995, P): Pstruhový režim od 1. 11. do 31. 3. × RIS zákaz lov ryb 2026-12-01–2026-12-31 – platí dnes, aplikace ho nepoužije a hlásí lov povolen podle popisu",
+    "MLYNAŘICE 3 - DVORCE (411989, M): Mimopstruhový režim od 16. 4. do 15. 10."
+   ]
+  },
+  {
+   "t": "Aktuality: 14 zpráv z RIS se do aplikace nedostalo (žádný štítek) – zkontrolovat, jestli nebylo něco důležitého",
+   "x": [
+    "2026-12-21 Vánoční slovo předsedy ČRS Karla Macha",
     "2026-12-16 Připomínáme: Povolenku k lovu ryb je nutné odevzdat do 15 dnů po skončení platnosti",
     "2026-12-14 Návod: Jak zapisovat docházku a úlovky při využívání e-povolenky v aplikaci ČRS-RIS",
     "2026-12-14 Připomínáme: Rybářský řád nemusíte mít v papírové podobě",

@@ -160,6 +160,33 @@ try {
   if (kombDnes.length) prob(`Kombinovaný režim: RIS dnes hlásí zákaz lovu uvnitř období režimu podle popisu (${kombDnes.length}) – zkontroluj, co aplikace ukazuje`, kombDnes);
   if (komb.length) info(`Kombinovaný režim podle popisu (${komb.length} revírů)`, komb.slice(0, 30));
 } catch (e) { info("Kontrola kombinovaného režimu se nepovedla", String(e).slice(0, 120)); }
+// 3d) pstruhové revíry mimo pstruhovou sezónu (1. 12.–15. 4.): aplikace podle Rybářského řádu hlásí „Mimo pstruhovou sezónu“.
+//     Hlídá, kde RIS nebo popis revíru říká opak (lov povolen v zimě, chyť a pusť celoročně apod.), aby aplikace nezakazovala, kde se smí (poučení z Mlynařice 3 – Dvorce, 12/2026).
+try {
+  const pad = (x) => String(+x).padStart(2, "0");
+  const md = today.slice(5), mimo = md > "11-30" || md < "04-16";
+  const zima = /(celoročn\S*|po\s+celý\s+rok|i\s+v\s+zimním\s+období|v\s+zimním\s+období|od\s+1\.\s*12\.|do\s+(?:[1-9]|1[0-5])\.\s*4\.)/i;
+  const risPovol = [], popisZima = [];
+  for (const r of rv) {
+    if (r[2] !== "P") continue;
+    let p; try { p = JSON.parse(await fs.readFile(new URL("podminky/" + r[0] + ".json", D), "utf8")); } catch { continue; }
+    const t = `${r[1]} (${r[0]})`;
+    const komb = /pstruhov\S*\s+režim\S*\s+od\s+\d/i.test(p.popis || "");
+    // RIS „lov ryb“ povolen v zimním období
+    for (const l of p.lov || []) {
+      if (!/^lov ryb/i.test(l.co || "") || l.zakaz) continue;
+      const a = (l.od || "").slice(5) || "01-01", b = (l.do || "").slice(5) || "12-31";
+      const zasahuje = a > b || a < "04-16" || b > "11-30";
+      if (zasahuje && !komb) risPovol.push(`${t}: RIS lov ryb povolen ${l.od || "?"}–${l.do || "?"}${l.pozn ? " (" + String(l.pozn).slice(0, 80) + ")" : ""}`);
+    }
+    // popis: věta, která mluví o lovu a zimě / celoročním lovu (ne o celoročním hájení či zákazu)
+    const vety = String(p.popis || "").replace(/\s+/g, " ").split(/(?<=\.)\s+(?=[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ„"*-])/);
+    for (const v of vety) if (/\blov/i.test(v) && zima.test(v) && !/hájen|zákaz|zakázán|chovn|CHRO|nesmí|vstupu|povolenk/i.test(v) && !komb) popisZima.push(`${t}: ${v.slice(0, 200)}`);
+  }
+  const chyb = risPovol.length + popisZima.length;
+  if (mimo && chyb) prob(`Mimo pstruhovou sezónu: u ${chyb} pstruhových revírů RIS nebo popis naznačuje lov i v zimě – aplikace tu hlásí „Mimo pstruhovou sezónu“, ověř a případně dopiš výjimku`, [...risPovol, ...popisZima].slice(0, 30));
+  else if (chyb) info(`Pstruhové revíry s možným lovem i v zimě (${chyb}) – zkontrolovat před 1. 12.`, [...risPovol, ...popisZima].slice(0, 30));
+} catch (e) { info("Kontrola zimního lovu v pstruhových revírech se nepovedla", String(e).slice(0, 120)); }
 // 8) aktuality – zprávy, které robot nepustil do aplikace (nemají štítek)
 try {
   const ak = await rd("aktuality.json", {}); const vyr = ak.vyrazeno || [];

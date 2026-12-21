@@ -9,12 +9,14 @@
   "usti": "ok"
  },
  "datum": "2026-12-21",
- "zjisteno": "2026-12-21T09:58:51.244Z",
+ "zjisteno": "2026-12-21T10:04:54.595Z",
  "ok": false,
  "problemy": [
   {
-   "t": "Zarybnění – zdroj „sus“ selhal",
-   "x": "chyba: TypeError: fetch failed"
+   "t": "Mimo pstruhovou sezónu: u 1 pstruhových revírů RIS nebo popis naznačuje lov i v zimě – aplikace tu hlásí „Mimo pstruhovou sezónu“, ověř a případně dopiš výjimku",
+   "x": [
+    "MORÁVKA 1 (473058): RIS lov ryb povolen 2026-01-01–2026-12-31 (Výskyt račího moru. Postupovat dle pokynů k zabránění račího moru - viz soupis r)"
+   ]
   }
  ],
  "info": [

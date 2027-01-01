@@ -1,5 +1,5 @@
 {
-  "aktualizovano": "2026-11-01",
+  "aktualizovano": "2027-01-01",
   "pozn": "Katalog typů nástrah a návnad pro rady „Nástrahy dnes“ v aplikaci Kapr. Odkazy vedou na kategorie obchodů a zatím se nezobrazují. Kontroluje se jednou měsíčně.",
   "typy": {
     "boilies": {
@@ -8,7 +8,7 @@
       "odkazy": [
         {
           "o": "Sportcarp",
-          "u": "https://www.sportcarp.cz/krmeni-a-nastrahy/boilies/"
+          "u": "https://www.sportcarp.cz/boilies/"
         }
       ]
     },
@@ -102,7 +102,12 @@
     "guma": {
       "n": "Gumová rybka (ripper, shad)",
       "vel": "7–12 cm, jigová hlavička 7–20 g",
-      "odkazy": []
+      "odkazy": [
+        {
+          "o": "Moje přívlač",
+          "u": "https://www.mojeprivlac.cz/gumove-nastrahy/"
+        }
+      ]
     },
     "twister": {
       "n": "Twister",
@@ -112,7 +117,12 @@
     "kwob": {
       "n": "Wobler",
       "vel": "7–12 cm, plovoucí nebo pomalu se potápějící",
-      "odkazy": []
+      "odkazy": [
+        {
+          "o": "Moje přívlač",
+          "u": "https://www.mojeprivlac.cz/woblery/"
+        }
+      ]
     },
     "krot": {
       "n": "Rotačka",
@@ -120,11 +130,11 @@
       "odkazy": [
         {
           "o": "Moje přívlač – Mepps",
-          "u": "https://www.mojeprivlac.cz/mepps-rotacni-trpytky/"
+          "u": "https://www.mojeprivlac.cz/rotacni-trpytky-mepps/"
         },
         {
           "o": "Moje přívlač – Blue Fox",
-          "u": "https://www.mojeprivlac.cz/blue-fox-rotacni-trpytky/"
+          "u": "https://www.mojeprivlac.cz/rotacni-trpytky-blue-fox/"
         }
       ]
     },
@@ -134,11 +144,11 @@
       "odkazy": [
         {
           "o": "Moje přívlač – Mepps",
-          "u": "https://www.mojeprivlac.cz/mepps-plandavky/"
+          "u": "https://www.mojeprivlac.cz/plandavky-mepps/"
         },
         {
           "o": "Moje přívlač – Rapala",
-          "u": "https://www.mojeprivlac.cz/rapala-plandavky/"
+          "u": "https://www.mojeprivlac.cz/plandavky-rapala/"
         }
       ]
     },

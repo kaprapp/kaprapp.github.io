@@ -8,14 +8,10 @@
   "sus": "ok",
   "usti": "ok"
  },
- "datum": "2026-12-31",
- "zjisteno": "2026-12-31T11:38:21.639Z",
- "ok": false,
- "problemy": [
-  {
-   "t": "Přibylo revírů jen s přibližnou polohou: 2 → 126"
-  }
- ],
+ "datum": "2027-01-01",
+ "zjisteno": "2027-01-01T11:55:27.568Z",
+ "ok": true,
+ "problemy": [],
  "info": [
   {
    "t": "Lov ryb dnes zakázán bez upřesnění a popis to výslovně nepotvrzuje (4) – ověřit u svazu, zda jde o celý revír",
@@ -30,7 +26,7 @@
    "t": "Aplikace bere zákaz lovu jen jako část revíru podle upřesnění (4) – ověřit, že upřesnění opravdu říká jen úsek",
    "x": [
     "LABE 18 A - PROBOŠTSKÁ JEZERA: na Proboštském jezeru v době provozu sport. areálu a 50m v prostoru úpravny písku a parkoviště lodí",
-    "OLEŠKA 1 P: V úseku od jezu MVE v Libštátě po soutok s Rokytkou.",
+    "OLEŠKA 1 P: V úseku od jezu MVE v Libštátě po soutok s Rokytkou",
     "ORLICE DIVOKÁ 7: V pásmech v úseku 20 m nad a 80 m pod limnigrafem v Klášterci nad Orl. je vstup a lov zakázán.",
     "OTAVA 1: V úseku 25 m pod starým Kamenným mostem v Písku je celoroční zákaz lovu ryb."
    ]
@@ -159,12 +155,9 @@
    ]
   },
   {
-   "t": "Doba lovu podle popisu revíru – aplikace podle ní hlásí, kdy se na celém revíru nesmí lovit (5) – občas ověřit",
+   "t": "Doba lovu podle popisu revíru – aplikace podle ní hlásí, kdy se na celém revíru nesmí lovit (2) – občas ověřit",
    "x": [
-    "BARTOŠOVICKÝ POTOK 1 A: Zákaz rybolovu v období od 14.10.2026 do 27.10.2026 (včetně) z důvodu zarybňování revíru.",
     "BĚLÁ 1: Zákaz lovu všech druhů ryb platí od 16. 3. do 30. 4. včetně.",
-    "OPAVICE 1 A: Zákaz rybolovu v období od 31.10.2026 do 13.11.2026 z důvodu zarybňování revíru.",
-    "OSOBLAHA 2 A: Zákaz rybolovu v období od 31.10.2026 do 13.11.2026 z důvodu zarybňování revíru.",
     "VLTAVA 29 P (DNES zavřeno): Lov ryb povolen jen v období od zahájení pstruhové sezony do 31. 8."
    ]
   },
@@ -173,10 +166,10 @@
    "x": [
     "BOŽKOV (411998, M): Mimopstruhový režim od 1. 4. do 15. 10.",
     "BOŽKOV (413998, P): Pstruhový režim od 1. 11. do 31. 3.",
-    "BOŽKOV (413998, P): Pstruhový režim od 1. 11. do 31. 3. × RIS zákaz lov ryb 2026-12-01–2026-12-31 – platí dnes, aplikace ho nepoužije a hlásí lov povolen podle popisu",
+    "BOŽKOV (413998, P): Pstruhový režim od 1. 11. do 31. 3. × RIS zákaz lov ryb 2027-01-01–2027-04-15 – platí dnes, aplikace ho nepoužije a hlásí lov povolen podle popisu",
     "MLYNAŘICE 3 - DVORCE (411989, M): Mimopstruhový režim od 16. 4. do 15. 10.",
     "MLYNAŘICE 3 - DVORCE (413995, P): Pstruhový režim od 1. 11. do 31. 3.",
-    "MLYNAŘICE 3 - DVORCE (413995, P): Pstruhový režim od 1. 11. do 31. 3. × RIS zákaz lov ryb 2026-12-01–2026-12-31 – platí dnes, aplikace ho nepoužije a hlásí lov povolen podle popisu"
+    "MLYNAŘICE 3 - DVORCE (413995, P): Pstruhový režim od 1. 11. do 31. 3. × RIS zákaz lov ryb 2027-01-01–2027-04-15 – platí dnes, aplikace ho nepoužije a hlásí lov povolen podle popisu"
    ]
   },
   {

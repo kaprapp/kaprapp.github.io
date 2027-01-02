@@ -8,8 +8,8 @@
   "sus": "ok",
   "usti": "ok"
  },
- "datum": "2027-01-01",
- "zjisteno": "2027-01-01T11:55:27.568Z",
+ "datum": "2027-01-02",
+ "zjisteno": "2027-01-02T10:57:22.160Z",
  "ok": true,
  "problemy": [],
  "info": [
@@ -56,8 +56,8 @@
   {
    "t": "Zákres nesedí s GPS (4×, už hlášené) – u řek může GPS v popisu patřit k tůni či přítoku",
    "x": [
-    "431145 PARDUS VELKÝ: zákres 13.3 km od GPS v detailu RIS",
     "401232 V Luhu: zákres 42.8 km od GPS v detailu RIS",
+    "431145 PARDUS VELKÝ: zákres 13.3 km od GPS v detailu RIS",
     "411057 LABE 25: zákres 14.4 km od GPS v detailu RIS",
     "461078 MARKOVKA 1: zákres 3.9 km od GPS v popisu"
    ]
@@ -197,12 +197,12 @@
  ],
  "pocty": {
   "reviry": 1774,
-  "prutoky": 320,
+  "prutoky": 321,
   "pribl": 126
  },
  "polohyNesedi": [
-  "431145 PARDUS VELKÝ: zákres 13.3 km od GPS v detailu RIS",
   "401232 V Luhu: zákres 42.8 km od GPS v detailu RIS",
+  "431145 PARDUS VELKÝ: zákres 13.3 km od GPS v detailu RIS",
   "411057 LABE 25: zákres 14.4 km od GPS v detailu RIS",
   "461078 MARKOVKA 1: zákres 3.9 km od GPS v popisu"
  ],
